@@ -1950,6 +1950,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Control-window duration &lt;span class=&quot;text-muted&quot;&gt;seconds&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;duration&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.1&quot; value=&quot;6&quot;&gt;&lt;/label&gt;
           &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Window Seal&lt;/span&gt;&lt;select class=&quot;form-select&quot; id=&quot;window-seal&quot;&gt;&lt;option value=&quot;command&quot;&gt;Seal of Command&lt;/option&gt;&lt;option value=&quot;righteousness&quot;&gt;Seal of Righteousness&lt;/option&gt;&lt;option value=&quot;fury&quot;&gt;Seal of Fury&lt;/option&gt;&lt;option value=&quot;none&quot;&gt;No Seal damage&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
           &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Window Judgement&lt;/span&gt;&lt;select class=&quot;form-select&quot; id=&quot;window-judgement&quot;&gt;&lt;option value=&quot;joc-stun&quot;&gt;Judgement of Command · CC / stunned&lt;/option&gt;&lt;option value=&quot;joc-normal&quot;&gt;Judgement of Command · normal&lt;/option&gt;&lt;option value=&quot;fury&quot;&gt;Judgement of Fury&lt;/option&gt;&lt;option value=&quot;none&quot;&gt;No Judgement&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+          &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Holy Shock casts &lt;span class=&quot;text-muted&quot;&gt;in window&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;holy-shock-casts&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/label&gt;
         &lt;/div&gt;
         &lt;details&gt;
           &lt;summary&gt;Level 60 target simulation&lt;/summary&gt;
@@ -1967,6 +1968,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;two-hand-spec&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Two-Handed Specialization 3/3 &lt;span class=&quot;text-muted&quot;&gt;+6% damage&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;improved-seals&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Improved Seals 5/5&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;vengeance&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;5-stack Vengeance&lt;/span&gt;&lt;/label&gt;
+            &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Starting Vengeance stacks &lt;span class=&quot;text-muted&quot;&gt;0–5&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;vengeance-start-stacks&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;champion&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Champion of the Light 3/3&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;divine-strength&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Divine Strength 5/5 &lt;span class=&quot;text-muted&quot;&gt;+10% Strength&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;divine-intellect&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Divine Intellect 5/5 &lt;span class=&quot;text-muted&quot;&gt;+10% Intellect&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
@@ -1986,6 +1988,13 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;/div&gt;
           &lt;/details&gt;
         &lt;/div&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Stunlock simulation&lt;/summary&gt;
+          &lt;div class=&quot;viz-controls&quot;&gt;
+            &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;stunlock-enabled&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Use listed stunlock sequence for Window total and target kill time&lt;/span&gt;&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;span class=&quot;text-small text-muted&quot; id=&quot;stunlock-note&quot;&gt;Requires Unsealed Wrath, Swift Judgement, and Vengeance.&lt;/span&gt;
+        &lt;/details&gt;
         &lt;details&gt;
           &lt;summary&gt;Hit &amp;amp; class blessing&lt;/summary&gt;
           &lt;div class=&quot;viz-controls&quot;&gt;
@@ -2019,6 +2028,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Seal of Command &lt;span class=&quot;text-muted&quot;&gt;proc&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;soc&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;soc-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;soc-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;soc-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Seal of Fury &lt;span class=&quot;text-muted&quot;&gt;per swing · rank 7&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-seal&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-seal-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-seal-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-seal-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Judgement of Fury &lt;span class=&quot;text-muted&quot;&gt;rank 7&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-judgement&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-judgement-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-judgement-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;fury-judgement-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Holy Shock &lt;span class=&quot;text-muted&quot;&gt;rank 4 · enemy&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Proc&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Proc &lt;span class=&quot;text-muted&quot;&gt;delayed&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
@@ -2054,6 +2064,11 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Righteousness SP coefficient&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;sor-sp&quot; type=&quot;number&quot; value=&quot;0.10&quot;&gt;&lt;/label&gt;
         &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Command weapon coefficient&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;soc-weapon&quot; type=&quot;number&quot; value=&quot;0.70&quot;&gt;&lt;/label&gt;
         &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Command proc SP coefficient &lt;span class=&quot;text-muted&quot;&gt;assumed&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;soc-sp&quot; type=&quot;number&quot; value=&quot;0.29&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Holy Shock base damage &lt;span class=&quot;text-muted&quot;&gt;rank 4 average&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;holy-shock-base&quot; type=&quot;number&quot; value=&quot;348&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Holy Shock SP coefficient &lt;span class=&quot;text-muted&quot;&gt;reported&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;holy-shock-sp&quot; type=&quot;number&quot; value=&quot;0.429&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Holy Strike weapon coefficient &lt;span class=&quot;text-muted&quot;&gt;rank 8 reported&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;holy-strike-weapon&quot; type=&quot;number&quot; value=&quot;0.50&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Holy Strike Holy base &lt;span class=&quot;text-muted&quot;&gt;rank 8 average&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;holy-strike-base&quot; type=&quot;number&quot; value=&quot;93&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Iron Grenade damage &lt;span class=&quot;text-muted&quot;&gt;assumed average&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;iron-grenade&quot; type=&quot;number&quot; value=&quot;150&quot;&gt;&lt;/label&gt;
         &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Crit multiplier&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;crit-mult&quot; type=&quot;number&quot; value=&quot;1.50&quot;&gt;&lt;/label&gt;
       &lt;/div&gt;
     &lt;/details&gt;
@@ -2061,7 +2076,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;span class=&quot;text-small text-muted&quot; id=&quot;weapon-preset-note&quot;&gt;Presets fill weapon values plus any recorded Strength, AP, SP, or crit. Sul&#x27;thraze has no stat bonus in this version.&lt;/span&gt;
     &lt;details&gt;
       &lt;summary&gt;Model verification &amp;amp; assumptions&lt;/summary&gt;
-      &lt;span class=&quot;text-small text-muted&quot;&gt;Verified Forever values used here: Rank-6 Judgement of the Crusader supplies +161 Holy damage, and Unsealed Wrath stores up to three Seal copies for 15 seconds. Review-needed defaults: Judgement base/SP coefficient, CC multiplier, Righteousness and Command coefficients, Consecration coefficient, critical multiplier, Champion conversion, and Seal of Command’s 7 PPM window assumption. Weapon proc values are entered from the tooltip; proc chance and resistance are not modeled.&lt;/span&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;Verified Forever values used here: Rank-6 Judgement of the Crusader supplies +161 Holy damage; Rank-4 Holy Shock deals 334–362 Holy damage with a reported 42.9% spell-power coefficient; Rank-8 Holy Strike uses 50% weapon damage plus 81–105 Holy damage; and Unsealed Wrath stores up to three Seal copies for 15 seconds. The stunlock sequence is an explicit expected-value model: it assumes seven white swings, six Righteousness hits, three Echoes, one Command proc roll, three CC Judgements, two Holy Strikes, and one editable Iron Grenade average. Review-needed defaults: Judgement base/SP coefficient, CC multiplier, Righteousness and Command coefficients, Consecration coefficient, critical multiplier, Champion conversion, grenade value, and Seal of Command’s 7 PPM window assumption. Weapon proc values are entered from the tooltip; proc chance and resistance are not modeled.&lt;/span&gt;
     &lt;/details&gt;
   &lt;/section&gt;
   &lt;/div&gt;
@@ -2071,7 +2086,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       const root = document.getElementById(&#x27;paladin-calculator&#x27;);
       const $ = (id) =&gt; root.querySelector(&#x27;#&#x27; + id);
       $(&#x27;damage-filter-slot&#x27;).appendChild($(&#x27;combat-filters&#x27;));
-      const ids = [&#x27;race&#x27;,&#x27;strength&#x27;,&#x27;attack-power&#x27;,&#x27;spellpower&#x27;,&#x27;intellect&#x27;,&#x27;melee-crit&#x27;,&#x27;spell-crit&#x27;,&#x27;duration&#x27;,&#x27;vengeance&#x27;,&#x27;conviction&#x27;,&#x27;two-hand-spec&#x27;,&#x27;champion&#x27;,&#x27;divine-strength&#x27;,&#x27;divine-intellect&#x27;,&#x27;judgement-crusader&#x27;,&#x27;swift-judgement&#x27;,&#x27;unsealed-wrath&#x27;,&#x27;window-seal&#x27;,&#x27;window-judgement&#x27;,&#x27;target-armor-type&#x27;,&#x27;target-armor&#x27;,&#x27;target-health&#x27;,&#x27;echo-seal&#x27;,&#x27;echo-trigger&#x27;,&#x27;echo-stacks&#x27;,&#x27;echo-launches&#x27;,&#x27;improved-seals&#x27;,&#x27;class-blessing&#x27;,&#x27;apply-hit&#x27;,&#x27;hit-chance&#x27;,&#x27;weapon-preset&#x27;,&#x27;weapon-min&#x27;,&#x27;weapon-max&#x27;,&#x27;weapon-speed&#x27;,&#x27;sulthraze-min&#x27;,&#x27;sulthraze-max&#x27;,&#x27;sulthraze-tick-input&#x27;,&#x27;int-per-spell-crit&#x27;,&#x27;joc-base&#x27;,&#x27;joc-sp&#x27;,&#x27;stun-mult&#x27;,&#x27;sor-base&#x27;,&#x27;sor-sp&#x27;,&#x27;soc-weapon&#x27;,&#x27;soc-sp&#x27;,&#x27;crit-mult&#x27;];
+      const ids = [&#x27;race&#x27;,&#x27;strength&#x27;,&#x27;attack-power&#x27;,&#x27;spellpower&#x27;,&#x27;intellect&#x27;,&#x27;melee-crit&#x27;,&#x27;spell-crit&#x27;,&#x27;duration&#x27;,&#x27;vengeance&#x27;,&#x27;vengeance-start-stacks&#x27;,&#x27;conviction&#x27;,&#x27;two-hand-spec&#x27;,&#x27;champion&#x27;,&#x27;divine-strength&#x27;,&#x27;divine-intellect&#x27;,&#x27;judgement-crusader&#x27;,&#x27;swift-judgement&#x27;,&#x27;unsealed-wrath&#x27;,&#x27;stunlock-enabled&#x27;,&#x27;window-seal&#x27;,&#x27;window-judgement&#x27;,&#x27;holy-shock-casts&#x27;,&#x27;target-armor-type&#x27;,&#x27;target-armor&#x27;,&#x27;target-health&#x27;,&#x27;echo-seal&#x27;,&#x27;echo-trigger&#x27;,&#x27;echo-stacks&#x27;,&#x27;echo-launches&#x27;,&#x27;improved-seals&#x27;,&#x27;class-blessing&#x27;,&#x27;apply-hit&#x27;,&#x27;hit-chance&#x27;,&#x27;weapon-preset&#x27;,&#x27;weapon-min&#x27;,&#x27;weapon-max&#x27;,&#x27;weapon-speed&#x27;,&#x27;sulthraze-min&#x27;,&#x27;sulthraze-max&#x27;,&#x27;sulthraze-tick-input&#x27;,&#x27;int-per-spell-crit&#x27;,&#x27;joc-base&#x27;,&#x27;joc-sp&#x27;,&#x27;stun-mult&#x27;,&#x27;sor-base&#x27;,&#x27;sor-sp&#x27;,&#x27;soc-weapon&#x27;,&#x27;soc-sp&#x27;,&#x27;holy-shock-base&#x27;,&#x27;holy-shock-sp&#x27;,&#x27;holy-strike-weapon&#x27;,&#x27;holy-strike-base&#x27;,&#x27;iron-grenade&#x27;,&#x27;crit-mult&#x27;];
       const targetArmorPresets = { cloth: 1000, leather: 2000, mail: 3500, plate: 5000 };
       const races = {
         human: { name: &#x27;Human&#x27;, strength: 105, agility: 65, attackPower: 210, spellpower: 21, intellect: 70, crit: 0.01, note: &#x27;105 STR · 65 AGI · 70 INT · Ruthless: +1% all crit&#x27; },
@@ -2104,6 +2119,30 @@ html&gt;body{padding:0}&lt;/style&gt;
       }
       function expectedDamage(nonCrit, critChance, critMult, hitChance) {
         return nonCrit * (1 + critChance * (critMult - 1)) * hitChance;
+      }
+      function simulateVengeance(events, enabled, critMult, startingStacks) {
+        let states = [0, 0, 0, 0, 0, 0];
+        states[enabled ? startingStacks : 0] = 1;
+        let total = 0;
+        events.forEach((event) =&gt; {
+          const next = [0, 0, 0, 0, 0, 0];
+          const occurs = event.occurs == null ? 1 : event.occurs;
+          const critHit = occurs * event.hitChance * event.critChance;
+          const nonCritHit = occurs * event.hitChance * (1 - event.critChance);
+          states.forEach((probability, stacks) =&gt; {
+            if (!probability) return;
+            const stackMultiplier = enabled ? 1 + stacks * 0.03 : 1;
+            total += probability * event.nonCrit * stackMultiplier * (nonCritHit + critHit * critMult);
+            if (enabled) {
+              next[stacks] += probability * (1 - critHit);
+              next[Math.min(5, stacks + 1)] += probability * critHit;
+            } else {
+              next[stacks] += probability;
+            }
+          });
+          states = next;
+        });
+        return { total, expectedStacks: states.reduce((sum, probability, stacks) =&gt; sum + probability * stacks, 0) };
       }
       function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
       function syncStat(id, base) {
@@ -2175,6 +2214,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         const ap = sheetAP + derivedStrengthAP + mightAP;
         const sp = sheetSP + championSP;
         const duration = number(&#x27;duration&#x27;);
+        const startingVengeanceStacks = clamp(Math.round(number(&#x27;vengeance-start-stacks&#x27;)), 0, 5);
         const applyingHit = $(&#x27;apply-hit&#x27;).checked;
         const bonusHit = number(&#x27;hit-chance&#x27;) / 100;
         const meleeHitChance = applyingHit ? Math.min(1, 0.95 + bonusHit) : 1;
@@ -2231,6 +2271,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         const soc = (weapon * commandWeapon + holySP * commandSP) * multiplier;
         const furySeal = (35 * sealMultiplier + holySP * 0.10 * sealMultiplier) * multiplier;
         const furyJudgement = (153 * sealMultiplier + holySP * 0.429 * sealMultiplier) * multiplier;
+        const holyShock = (number(&#x27;holy-shock-base&#x27;) + holySP * number(&#x27;holy-shock-sp&#x27;)) * multiplier;
+        const holyStrike = (weapon * number(&#x27;holy-strike-weapon&#x27;) + number(&#x27;holy-strike-base&#x27;)) * multiplier;
+        const ironGrenade = number(&#x27;iron-grenade&#x27;) * multiplier;
         $(&#x27;total-ap&#x27;).textContent = String(Math.round(ap));
         $(&#x27;total-sp&#x27;).textContent = fmt(sp);
         $(&#x27;race-baseline&#x27;).textContent = `${race.name} selected · calculated stats · ${fmt(effectiveStr)} STR / ${fmt(ap)} AP / ${fmt(sp)} SP / ${fmt(effectiveInt)} INT`;
@@ -2241,7 +2284,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         $(&#x27;blessing-note&#x27;).textContent = divineNotes.length ? blessingText + &#x27; &#x27; + divineNotes.join(&#x27; · &#x27;) + &#x27;.&#x27; : blessingText;
         $(&#x27;multiplier&#x27;).textContent = multiplier.toFixed(3) + &#x27;×&#x27;;
         const twoHandNote = $(&#x27;two-hand-spec&#x27;).checked ? &#x27;Two-Handed Specialization: 1.060×&#x27; : &#x27;Two-Handed Specialization: off&#x27;;
-        $(&#x27;seal-multiplier-note&#x27;).textContent = $(&#x27;improved-seals&#x27;).checked ? &#x27;Weapon: &#x27; + multiplier.toFixed(3) + &#x27;× · Improved Seals: 1.150× on Seal and Judgement events&#x27; : twoHandNote + &#x27; · Vengeance &#x27; + ($(&#x27;vengeance&#x27;).checked ? &#x27;on&#x27; : &#x27;off&#x27;) + &#x27; · Improved Seals off&#x27;;
+        const vengeanceText = $(&#x27;vengeance&#x27;).checked ? &#x27;Vengeance: rows show 5-stack potential; the window begins at &#x27; + startingVengeanceStacks + &#x27; stack&#x27; + (startingVengeanceStacks === 1 ? &#x27;&#x27; : &#x27;s&#x27;) + &#x27; and ramps from crits.&#x27; : &#x27;Vengeance off&#x27;;
+        $(&#x27;seal-multiplier-note&#x27;).textContent = $(&#x27;improved-seals&#x27;).checked ? &#x27;Weapon: &#x27; + multiplier.toFixed(3) + &#x27;× · Improved Seals: 1.150× on Seal and Judgement events · &#x27; + vengeanceText : twoHandNote + &#x27; · &#x27; + vengeanceText + &#x27; · Improved Seals off&#x27;;
         $(&#x27;improved-seals-modifiers&#x27;).textContent = $(&#x27;improved-seals&#x27;).checked ? &#x27;Improved Seals applied to every custom Seal/Judgement component: JoC base &#x27; + fmt(jocBase) + &#x27;, JoC SP &#x27; + jocSP.toFixed(3) + &#x27;, SoR base &#x27; + fmt(righteousnessBase) + &#x27;, SoR SP &#x27; + righteousnessSP.toFixed(3) + &#x27;, Command weapon &#x27; + commandWeapon.toFixed(3) + &#x27;, Command SP &#x27; + commandSP.toFixed(3) + &#x27;.&#x27; : &#x27;Improved Seals is off; displayed base values are used as entered.&#x27;;
         $(&#x27;weapon-formula&#x27;).textContent = `weapon contribution uses AP / 14 × ${weaponSpeed.toFixed(2)}`;
         $(&#x27;melee-crit-summary&#x27;).textContent = `${(meleeCrit * 100).toFixed(2)}% total melee crit${convictionCrit ? &#x27; · includes Conviction&#x27; : &#x27;&#x27;}`;
@@ -2257,6 +2301,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         damage(&#x27;soc&#x27;, soc, meleeCrit, critMult, meleeHitChance, duration);
         damage(&#x27;fury-seal&#x27;, furySeal, spellCrit, critMult, meleeHitChance, duration);
         damage(&#x27;fury-judgement&#x27;, furyJudgement, spellCrit, critMult, meleeHitChance, duration);
+        damage(&#x27;holy-shock&#x27;, holyShock, spellCrit, critMult, spellHitChance, duration);
         const procMin = number(&#x27;sulthraze-min&#x27;), procMax = number(&#x27;sulthraze-max&#x27;), procAverage = (procMin + procMax) / 2, procTick = number(&#x27;sulthraze-tick-input&#x27;);
         $(&#x27;sulthraze-initial&#x27;).textContent = `${damageFmt(procMin)}–${damageFmt(procMax)}`;
         $(&#x27;sulthraze-initial-crit&#x27;).textContent = &#x27;—&#x27;;
@@ -2279,32 +2324,73 @@ html&gt;body{padding:0}&lt;/style&gt;
         const echoTrigger = $(&#x27;echo-trigger&#x27;).value;
         const echoStacks = clamp(number(&#x27;echo-stacks&#x27;), 0, 3);
         const echoLaunches = number(&#x27;echo-launches&#x27;);
-        const echoPerStack = echoSeal === &#x27;command&#x27; ? socExpected * commandProcChance : echoSeal === &#x27;righteousness&#x27; ? sorExpected : furySealExpected;
         const echoCanTrigger = $(&#x27;unsealed-wrath&#x27;).checked &amp;&amp; echoTrigger !== echoSeal;
-        const unsealedExtra = echoCanTrigger ? echoPerStack * echoStacks * echoLaunches : 0;
         const selectedJudgement = $(&#x27;window-judgement&#x27;).value;
-        const swiftJudgementExtra = $(&#x27;swift-judgement&#x27;).checked &amp;&amp; selectedJudgement !== &#x27;none&#x27; ? (judgementExpected[selectedJudgement] || 0) : 0;
-        const windowTotal = possibleAutos * whiteExpected + possibleAutos * sealPerAuto + (judgementExpected[selectedJudgement] || 0) + swiftJudgementExtra + unsealedExtra;
+        const holyShockCasts = clamp(Math.round(number(&#x27;holy-shock-casts&#x27;)), 0, 99);
+        const vengeanceFullMultiplier = $(&#x27;vengeance&#x27;).checked ? 1.15 : 1;
+        const vengeanceEvents = [];
+        const addVengeanceEvent = (nonCrit, critChance, hitChance, occurs, count) =&gt; {
+          for (let i = 0; i &lt; count; i += 1) vengeanceEvents.push({ nonCrit: nonCrit / vengeanceFullMultiplier, critChance, hitChance, occurs });
+        };
+        const judgementBase = selectedJudgement === &#x27;joc-normal&#x27; ? joc : selectedJudgement === &#x27;joc-stun&#x27; ? stun : furyJudgement;
+        if (selectedJudgement !== &#x27;none&#x27;) addVengeanceEvent(judgementBase, spellCrit, meleeHitChance, 1, $(&#x27;swift-judgement&#x27;).checked ? 2 : 1);
+        if (holyShockCasts) addVengeanceEvent(holyShock, spellCrit, spellHitChance, 1, holyShockCasts);
+        for (let i = 0; i &lt; possibleAutos; i += 1) {
+          addVengeanceEvent(white, meleeCrit, meleeHitChance, 1, 1);
+          if (windowSeal === &#x27;command&#x27;) addVengeanceEvent(soc, meleeCrit, meleeHitChance, commandProcChance, 1);
+          if (windowSeal === &#x27;righteousness&#x27;) addVengeanceEvent(sor, spellCrit, spellHitChance, 1, 1);
+          if (windowSeal === &#x27;fury&#x27;) addVengeanceEvent(furySeal, spellCrit, meleeHitChance, 1, 1);
+        }
+        if (echoCanTrigger) {
+          const echoBase = echoSeal === &#x27;command&#x27; ? soc : echoSeal === &#x27;righteousness&#x27; ? sor : furySeal;
+          const echoCrit = echoSeal === &#x27;command&#x27; ? meleeCrit : spellCrit;
+          const echoHit = echoSeal === &#x27;righteousness&#x27; ? spellHitChance : meleeHitChance;
+          const echoOccurs = echoSeal === &#x27;command&#x27; ? commandProcChance : 1;
+          addVengeanceEvent(echoBase, echoCrit, echoHit, echoOccurs, echoStacks * echoLaunches);
+        }
+        const vengeanceSimulation = simulateVengeance(vengeanceEvents, $(&#x27;vengeance&#x27;).checked, critMult, startingVengeanceStacks);
+        const stunlockEligible = $(&#x27;unsealed-wrath&#x27;).checked &amp;&amp; $(&#x27;swift-judgement&#x27;).checked &amp;&amp; $(&#x27;vengeance&#x27;).checked;
+        $(&#x27;stunlock-enabled&#x27;).disabled = !stunlockEligible;
+        if (!stunlockEligible) $(&#x27;stunlock-enabled&#x27;).checked = false;
+        $(&#x27;stunlock-note&#x27;).textContent = stunlockEligible ? &#x27;Sequence: Crusader Judgement → Righteousness auto → Holy Strike → five Righteousness autos → Echo of Righteousness ×3 → Command auto → HoJ → JoC + Swift JoC → Repentance auto → Iron Grenade → CC JoC → Holy Strike. Uses expected crits/procs; HoJ, Repentance, and the Crusader Judgement itself deal no direct damage.&#x27; : &#x27;Requires Unsealed Wrath, Swift Judgement, and Vengeance.&#x27;;
+        const stunlockEvents = [];
+        const addStunlock = (nonCrit, critChance, hitChance, occurs, count) =&gt; {
+          for (let i = 0; i &lt; count; i += 1) stunlockEvents.push({ nonCrit: nonCrit / 1.15, critChance, hitChance, occurs });
+        };
+        if (stunlockEligible) {
+          addStunlock(white, meleeCrit, meleeHitChance, 1, 7);
+          addStunlock(sor, spellCrit, spellHitChance, 1, 6);
+          addStunlock(holyStrike, meleeCrit, meleeHitChance, 1, 2);
+          addStunlock(sor, spellCrit, spellHitChance, 1, 3);
+          addStunlock(soc, meleeCrit, meleeHitChance, commandProcChance, 1);
+          addStunlock(stun, spellCrit, meleeHitChance, 1, 3);
+          addStunlock(ironGrenade, 0, spellHitChance, 1, 1);
+        }
+        const stunlockSimulation = simulateVengeance(stunlockEvents, stunlockEligible, critMult, 0);
+        const stunlockActive = stunlockEligible &amp;&amp; $(&#x27;stunlock-enabled&#x27;).checked;
+        const windowTotal = stunlockActive ? stunlockSimulation.total : vengeanceSimulation.total;
         const sealName = windowSeal === &#x27;command&#x27; ? &#x27;Seal of Command&#x27; : windowSeal === &#x27;righteousness&#x27; ? &#x27;Seal of Righteousness&#x27; : windowSeal === &#x27;fury&#x27; ? &#x27;Seal of Fury&#x27; : &#x27;no Seal damage&#x27;;
         const commandNote = windowSeal === &#x27;command&#x27; ? &#x27; Command uses a 7 PPM assumption (&#x27; + (commandProcChance * 100).toFixed(1) + &#x27;% per swing at this speed).&#x27; : &#x27;&#x27;;
         const echoName = echoSeal === &#x27;command&#x27; ? &#x27;Echo of Command&#x27; : echoSeal === &#x27;righteousness&#x27; ? &#x27;Echo of Righteousness&#x27; : &#x27;Echo of Fury&#x27;;
         const triggerName = echoTrigger === &#x27;command&#x27; ? &#x27;Seal of Command&#x27; : echoTrigger === &#x27;righteousness&#x27; ? &#x27;Seal of Righteousness&#x27; : &#x27;Seal of Fury&#x27;;
         const swiftNote = $(&#x27;swift-judgement&#x27;).checked &amp;&amp; selectedJudgement !== &#x27;none&#x27; ? &#x27; Swift Judgement adds a second selected Judgement.&#x27; : &#x27;&#x27;;
+        const holyShockNote = holyShockCasts ? &#x27; Holy Shock ×&#x27; + holyShockCasts + &#x27; is included after Judgement.&#x27; : &#x27;&#x27;;
         const unsealedNote = echoCanTrigger ? &#x27; &#x27; + echoName + &#x27; ×&#x27; + echoStacks + &#x27; launches &#x27; + echoLaunches + &#x27; time&#x27; + (echoLaunches === 1 ? &#x27;&#x27; : &#x27;s&#x27;) + &#x27; with &#x27; + triggerName + &#x27;; its extra rolls only affect this total.&#x27; : $(&#x27;unsealed-wrath&#x27;).checked ? &#x27; Echo trigger must be a different Seal from the stored Echo.&#x27; : &#x27;&#x27;;
         $(&#x27;window-total&#x27;).textContent = damageFmt(windowTotal);
         $(&#x27;window-dps&#x27;).textContent = duration &gt; 0 ? damageFmt(windowTotal / duration) : &#x27;—&#x27;;
-        $(&#x27;window-total-label&#x27;).textContent = applyingHit ? &#x27;expected · PvP hit&#x27; : &#x27;expected · raw hit&#x27;;
-        $(&#x27;window-total-note&#x27;).textContent = possibleAutos + &#x27; ready-window white swings + &#x27; + sealName + &#x27; + &#x27; + selectedJudgement.replace(&#x27;joc-&#x27;, &#x27;Judgement of Command · &#x27;) + &#x27;.&#x27; + commandNote + swiftNote + unsealedNote;
+        $(&#x27;window-total-label&#x27;).textContent = stunlockActive ? (applyingHit ? &#x27;stunlock · PvP hit&#x27; : &#x27;stunlock · raw hit&#x27;) : (applyingHit ? &#x27;expected · PvP hit&#x27; : &#x27;expected · raw hit&#x27;);
+        const vengeanceNote = $(&#x27;vengeance&#x27;).checked ? &#x27; Vengeance starts at &#x27; + startingVengeanceStacks + &#x27;/5; expected ending stacks: &#x27; + vengeanceSimulation.expectedStacks.toFixed(1) + &#x27;/5.&#x27; : &#x27;&#x27;;
+        $(&#x27;window-total-note&#x27;).textContent = stunlockActive ? &#x27;Stunlock sequence active: expected ending Vengeance stacks &#x27; + stunlockSimulation.expectedStacks.toFixed(1) + &#x27;/5. Iron Grenade uses the editable assumed average; Command retains the 7 PPM assumption.&#x27; : possibleAutos + &#x27; ready-window white swings + &#x27; + sealName + &#x27; + &#x27; + selectedJudgement.replace(&#x27;joc-&#x27;, &#x27;Judgement of Command · &#x27;) + &#x27;.&#x27; + commandNote + swiftNote + holyShockNote + unsealedNote + vengeanceNote;
         const targetHealth = number(&#x27;target-health&#x27;);
         const targetDps = duration &gt; 0 ? windowTotal / duration : 0;
         $(&#x27;target-ttk&#x27;).textContent = targetDps &gt; 0 ? String(Math.round(targetHealth / targetDps)) + &#x27; sec&#x27; : &#x27;—&#x27;;
-        $(&#x27;target-ttk-note&#x27;).textContent = $(&#x27;target-armor-type&#x27;).value + &#x27; · &#x27; + damageFmt(targetArmor) + &#x27; armor · &#x27; + damageFmt(armorReduction * 100) + &#x27;% physical reduction · &#x27; + damageFmt(targetHealth) + &#x27; health.&#x27;;
+        $(&#x27;target-ttk-note&#x27;).textContent = $(&#x27;target-armor-type&#x27;).value + &#x27; · &#x27; + damageFmt(targetArmor) + &#x27; armor · &#x27; + damageFmt(armorReduction * 100) + &#x27;% physical reduction · &#x27; + damageFmt(targetHealth) + &#x27; health&#x27; + ($(&#x27;vengeance&#x27;).checked ? &#x27; · Vengeance begins at &#x27; + startingVengeanceStacks + &#x27;/5.&#x27; : &#x27;.&#x27;);
         const expectedCrits = possibleAutos * meleeCrit;
         const atLeastOneCrit = 1 - Math.pow(1 - meleeCrit, possibleAutos);
         $(&#x27;possible-autos&#x27;).textContent = String(possibleAutos);
         $(&#x27;expected-crits&#x27;).textContent = fmt(expectedCrits);
         $(&#x27;at-least-one-crit&#x27;).textContent = (atLeastOneCrit * 100).toFixed(1) + &#x27;%&#x27;;
-        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, champion: $(&#x27;champion&#x27;).checked, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
+        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, vengeanceStartStacks: startingVengeanceStacks, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, champion: $(&#x27;champion&#x27;).checked, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, stunlockEnabled: $(&#x27;stunlock-enabled&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, holyShockCasts, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
       }
       const directStatIds = new Set([&#x27;strength&#x27;, &#x27;attack-power&#x27;, &#x27;spellpower&#x27;, &#x27;intellect&#x27;]);
       ids.forEach((id) =&gt; {
@@ -2324,6 +2410,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (Number.isFinite(state.meleeCrit) || Number.isFinite(state.spellCrit)) critBaseline = { melee: Number.isFinite(state.meleeCrit) ? state.meleeCrit : 0, spell: Number.isFinite(state.spellCrit) ? state.spellCrit : 0, autoMelee: null, autoSpell: null };
         if (Number.isFinite(state.duration)) $(&#x27;duration&#x27;).value = state.duration;
         if (typeof state.vengeance === &#x27;boolean&#x27;) $(&#x27;vengeance&#x27;).checked = state.vengeance;
+        if (Number.isFinite(state.vengeanceStartStacks)) $(&#x27;vengeance-start-stacks&#x27;).value = state.vengeanceStartStacks;
         if (typeof state.conviction === &#x27;boolean&#x27;) $(&#x27;conviction&#x27;).checked = state.conviction;
         if (typeof state.twoHandSpec === &#x27;boolean&#x27;) $(&#x27;two-hand-spec&#x27;).checked = state.twoHandSpec;
         if (typeof state.champion === &#x27;boolean&#x27;) $(&#x27;champion&#x27;).checked = state.champion;
@@ -2332,8 +2419,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (typeof state.judgementCrusader === &#x27;boolean&#x27;) $(&#x27;judgement-crusader&#x27;).checked = state.judgementCrusader;
         if (typeof state.swiftJudgement === &#x27;boolean&#x27;) $(&#x27;swift-judgement&#x27;).checked = state.swiftJudgement;
         if (typeof state.unsealedWrath === &#x27;boolean&#x27;) $(&#x27;unsealed-wrath&#x27;).checked = state.unsealedWrath;
+        if (typeof state.stunlockEnabled === &#x27;boolean&#x27;) $(&#x27;stunlock-enabled&#x27;).checked = state.stunlockEnabled;
         if (typeof state.windowSeal === &#x27;string&#x27; &amp;&amp; [&#x27;command&#x27;, &#x27;righteousness&#x27;, &#x27;fury&#x27;, &#x27;none&#x27;].includes(state.windowSeal)) $(&#x27;window-seal&#x27;).value = state.windowSeal;
         if (typeof state.windowJudgement === &#x27;string&#x27; &amp;&amp; [&#x27;joc-stun&#x27;, &#x27;joc-normal&#x27;, &#x27;fury&#x27;, &#x27;none&#x27;].includes(state.windowJudgement)) $(&#x27;window-judgement&#x27;).value = state.windowJudgement;
+        if (Number.isFinite(state.holyShockCasts)) $(&#x27;holy-shock-casts&#x27;).value = state.holyShockCasts;
         if (typeof state.targetArmorType === &#x27;string&#x27; &amp;&amp; [&#x27;cloth&#x27;, &#x27;leather&#x27;, &#x27;mail&#x27;, &#x27;plate&#x27;, &#x27;custom&#x27;].includes(state.targetArmorType)) $(&#x27;target-armor-type&#x27;).value = state.targetArmorType;
         if (Number.isFinite(state.targetArmor)) $(&#x27;target-armor&#x27;).value = state.targetArmor;
         if (Number.isFinite(state.targetHealth)) $(&#x27;target-health&#x27;).value = state.targetHealth;
