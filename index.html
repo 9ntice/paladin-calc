@@ -1958,6 +1958,12 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Armor type&lt;/span&gt;&lt;select class=&quot;form-select&quot; id=&quot;target-armor-type&quot;&gt;&lt;option value=&quot;cloth&quot;&gt;Cloth&lt;/option&gt;&lt;option value=&quot;leather&quot;&gt;Leather&lt;/option&gt;&lt;option value=&quot;mail&quot;&gt;Mail&lt;/option&gt;&lt;option value=&quot;plate&quot;&gt;Plate&lt;/option&gt;&lt;option value=&quot;custom&quot;&gt;Custom armor&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
             &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Target armor&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;target-armor&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;1000&quot;&gt;&lt;/label&gt;
             &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Target health pool&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;target-health&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;1&quot; value=&quot;5000&quot;&gt;&lt;/label&gt;
+            &lt;div id=&quot;grave-controls&quot; hidden&gt;
+              &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Your maximum health&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;grave-max-health&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;1&quot; value=&quot;5000&quot;&gt;&lt;/label&gt;
+              &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Damage per proc (% of your max health, capped at 5%)&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;grave-drain&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; value=&quot;5&quot;&gt;&lt;/label&gt;
+              &lt;label class=&quot;form-check&quot;&gt;&lt;input id=&quot;grave-ready&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Touch of the Grave ready at window start&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;form-check&quot;&gt;&lt;input id=&quot;grave-breakable-cc&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Target protected by breakable CC or a root for the whole window&lt;/span&gt;&lt;/label&gt;
+            &lt;/div&gt;
           &lt;/div&gt;
           &lt;span class=&quot;text-small text-muted&quot; id=&quot;target-note&quot;&gt;Generic editable profiles: Cloth 1000 · Leather 2000 · Mail 3500 · Plate 5000 armor. Only physical damage is reduced.&lt;/span&gt;
         &lt;/details&gt;
@@ -2000,7 +2006,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;div class=&quot;viz-controls&quot;&gt;
             &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Class blessing&lt;/span&gt;&lt;select class=&quot;form-select&quot; id=&quot;class-blessing&quot;&gt;&lt;option value=&quot;none&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;kings&quot;&gt;Blessing of Kings (+10% stats)&lt;/option&gt;&lt;option value=&quot;might&quot;&gt;Blessing of Might (+133 AP)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;apply-hit&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Apply PvP Hit&lt;/span&gt;&lt;/label&gt;
-            &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Bonus Hit %&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;hit-chance&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.01&quot; value=&quot;5&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;PvP cap: 5% attacks/Judgement · 4% spells.&lt;/span&gt;&lt;/label&gt;
+            &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Gear / other bonus hit %&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;hit-chance&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.01&quot; value=&quot;5&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;PvP cap: 5% attacks/Judgement · 4% spells.&lt;/span&gt;&lt;/label&gt;
           &lt;/div&gt;
         &lt;/details&gt;
         &lt;span class=&quot;text-small text-muted&quot; id=&quot;blessing-note&quot;&gt;Enter already-buffed character-sheet values with None selected.&lt;/span&gt;
@@ -2031,6 +2037,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Holy Shock &lt;span class=&quot;text-muted&quot;&gt;rank 4 · enemy&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;holy-shock-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Proc&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-initial-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;th class=&quot;result-title&quot;&gt;Proc &lt;span class=&quot;text-muted&quot;&gt;delayed&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-crit&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;sulthraze-tick-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr id=&quot;grave-row&quot; hidden&gt;&lt;th class=&quot;result-title&quot;&gt;Touch of the Grave &lt;span class=&quot;text-muted&quot;&gt;first proc per window&lt;/span&gt;&lt;/th&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;grave-damage&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;grave-exp&quot;&gt;—&lt;/td&gt;&lt;td class=&quot;text-end result-value&quot; id=&quot;grave-dps&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
       &lt;/div&gt;
@@ -2086,12 +2093,12 @@ html&gt;body{padding:0}&lt;/style&gt;
       const root = document.getElementById(&#x27;paladin-calculator&#x27;);
       const $ = (id) =&gt; root.querySelector(&#x27;#&#x27; + id);
       $(&#x27;damage-filter-slot&#x27;).appendChild($(&#x27;combat-filters&#x27;));
-      const ids = [&#x27;race&#x27;,&#x27;strength&#x27;,&#x27;attack-power&#x27;,&#x27;spellpower&#x27;,&#x27;intellect&#x27;,&#x27;melee-crit&#x27;,&#x27;spell-crit&#x27;,&#x27;duration&#x27;,&#x27;vengeance&#x27;,&#x27;vengeance-start-stacks&#x27;,&#x27;conviction&#x27;,&#x27;two-hand-spec&#x27;,&#x27;champion&#x27;,&#x27;divine-strength&#x27;,&#x27;divine-intellect&#x27;,&#x27;judgement-crusader&#x27;,&#x27;swift-judgement&#x27;,&#x27;unsealed-wrath&#x27;,&#x27;stunlock-enabled&#x27;,&#x27;window-seal&#x27;,&#x27;window-judgement&#x27;,&#x27;holy-shock-casts&#x27;,&#x27;target-armor-type&#x27;,&#x27;target-armor&#x27;,&#x27;target-health&#x27;,&#x27;echo-seal&#x27;,&#x27;echo-trigger&#x27;,&#x27;echo-stacks&#x27;,&#x27;echo-launches&#x27;,&#x27;improved-seals&#x27;,&#x27;class-blessing&#x27;,&#x27;apply-hit&#x27;,&#x27;hit-chance&#x27;,&#x27;weapon-preset&#x27;,&#x27;weapon-min&#x27;,&#x27;weapon-max&#x27;,&#x27;weapon-speed&#x27;,&#x27;sulthraze-min&#x27;,&#x27;sulthraze-max&#x27;,&#x27;sulthraze-tick-input&#x27;,&#x27;int-per-spell-crit&#x27;,&#x27;joc-base&#x27;,&#x27;joc-sp&#x27;,&#x27;stun-mult&#x27;,&#x27;sor-base&#x27;,&#x27;sor-sp&#x27;,&#x27;soc-weapon&#x27;,&#x27;soc-sp&#x27;,&#x27;holy-shock-base&#x27;,&#x27;holy-shock-sp&#x27;,&#x27;holy-strike-weapon&#x27;,&#x27;holy-strike-base&#x27;,&#x27;iron-grenade&#x27;,&#x27;crit-mult&#x27;];
+      const ids = [&#x27;race&#x27;,&#x27;strength&#x27;,&#x27;attack-power&#x27;,&#x27;spellpower&#x27;,&#x27;intellect&#x27;,&#x27;melee-crit&#x27;,&#x27;spell-crit&#x27;,&#x27;duration&#x27;,&#x27;vengeance&#x27;,&#x27;vengeance-start-stacks&#x27;,&#x27;conviction&#x27;,&#x27;two-hand-spec&#x27;,&#x27;champion&#x27;,&#x27;divine-strength&#x27;,&#x27;divine-intellect&#x27;,&#x27;judgement-crusader&#x27;,&#x27;swift-judgement&#x27;,&#x27;unsealed-wrath&#x27;,&#x27;stunlock-enabled&#x27;,&#x27;window-seal&#x27;,&#x27;window-judgement&#x27;,&#x27;holy-shock-casts&#x27;,&#x27;target-armor-type&#x27;,&#x27;target-armor&#x27;,&#x27;target-health&#x27;,&#x27;grave-max-health&#x27;,&#x27;grave-drain&#x27;,&#x27;grave-ready&#x27;,&#x27;grave-breakable-cc&#x27;,&#x27;echo-seal&#x27;,&#x27;echo-trigger&#x27;,&#x27;echo-stacks&#x27;,&#x27;echo-launches&#x27;,&#x27;improved-seals&#x27;,&#x27;class-blessing&#x27;,&#x27;apply-hit&#x27;,&#x27;hit-chance&#x27;,&#x27;weapon-preset&#x27;,&#x27;weapon-min&#x27;,&#x27;weapon-max&#x27;,&#x27;weapon-speed&#x27;,&#x27;sulthraze-min&#x27;,&#x27;sulthraze-max&#x27;,&#x27;sulthraze-tick-input&#x27;,&#x27;int-per-spell-crit&#x27;,&#x27;joc-base&#x27;,&#x27;joc-sp&#x27;,&#x27;stun-mult&#x27;,&#x27;sor-base&#x27;,&#x27;sor-sp&#x27;,&#x27;soc-weapon&#x27;,&#x27;soc-sp&#x27;,&#x27;holy-shock-base&#x27;,&#x27;holy-shock-sp&#x27;,&#x27;holy-strike-weapon&#x27;,&#x27;holy-strike-base&#x27;,&#x27;iron-grenade&#x27;,&#x27;crit-mult&#x27;];
       const targetArmorPresets = { cloth: 1000, leather: 2000, mail: 3500, plate: 5000 };
       const races = {
         human: { name: &#x27;Human&#x27;, strength: 105, agility: 65, attackPower: 210, spellpower: 21, intellect: 70, crit: 0.01, note: &#x27;105 STR · 65 AGI · 70 INT · Ruthless: +1% all crit&#x27; },
-        dwarf: { name: &#x27;Dwarf&#x27;, strength: 107, agility: 61, attackPower: 214, spellpower: 20.7, intellect: 69, crit: 0, note: &#x27;107 STR · 61 AGI · 69 INT · Artisan’s Precision: +1% hit (not modeled)&#x27; },
-        undead: { name: &#x27;Undead&#x27;, strength: 104, agility: 63, attackPower: 208, spellpower: 20.4, intellect: 68, crit: 0, note: &#x27;104 STR · 63 AGI · 68 INT · Touch of the Grave proc (not modeled)&#x27; }
+        dwarf: { name: &#x27;Dwarf&#x27;, strength: 107, agility: 61, attackPower: 214, spellpower: 20.7, intellect: 69, crit: 0, hit: 0.01, note: &#x27;107 STR · 61 AGI · 69 INT · Artisan’s Precision: +1% hit with spells and attacks&#x27; },
+        undead: { name: &#x27;Undead&#x27;, strength: 104, agility: 63, attackPower: 208, spellpower: 20.4, intellect: 68, crit: 0, note: &#x27;104 STR · 63 AGI · 68 INT · Touch of the Grave: expected first proc in the damage window&#x27; }
       };
       const championRatio = 0.30;
       const weaponPresets = {
@@ -2216,7 +2223,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         const duration = number(&#x27;duration&#x27;);
         const startingVengeanceStacks = clamp(Math.round(number(&#x27;vengeance-start-stacks&#x27;)), 0, 5);
         const applyingHit = $(&#x27;apply-hit&#x27;).checked;
-        const bonusHit = number(&#x27;hit-chance&#x27;) / 100;
+        const gearHit = number(&#x27;hit-chance&#x27;) / 100;
+        const racialHit = race.hit || 0;
+        const bonusHit = gearHit + racialHit;
         const meleeHitChance = applyingHit ? Math.min(1, 0.95 + bonusHit) : 1;
         const spellHitChance = applyingHit ? Math.min(1, 0.96 + bonusHit) : 1;
         const convictionCrit = $(&#x27;conviction&#x27;).checked ? 0.06 : 0;
@@ -2292,7 +2301,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         $(&#x27;melee-crit-note&#x27;).textContent = &#x27;Automatic component: &#x27; + (meleeCritBeforeBonus * 100).toFixed(2) + &#x27;%&#x27; + (convictionCrit ? &#x27; including Conviction&#x27; : &#x27;&#x27;) + &#x27;.&#x27;;
         $(&#x27;spell-crit-note&#x27;).textContent = &#x27;Automatic component: &#x27; + (spellCritBeforeBonus * 100).toFixed(2) + &#x27;%&#x27; + (convictionCrit ? &#x27; including Conviction&#x27; : &#x27;&#x27;) + &#x27;.&#x27;;
         $(&#x27;expected-header&#x27;).textContent = applyingHit ? &#x27;Expected (PvP hit)&#x27; : &#x27;Expected (raw)&#x27;;
-        $(&#x27;expected-note&#x27;).textContent = applyingHit ? &#x27;At +&#x27; + (bonusHit * 100).toFixed(2) + &#x27;% Hit: melee and Judgement land &#x27; + (meleeHitChance * 100).toFixed(2) + &#x27;%; spells land &#x27; + (spellHitChance * 100).toFixed(2) + &#x27;% against a level-60 player. 5% caps both miss tables.&#x27; : &#x27;Expected damage blends in crit. Raw view does not include miss, armor, resist, block, or proc chance.&#x27;;
+        $(&#x27;expected-note&#x27;).textContent = applyingHit ? &#x27;At +&#x27; + (bonusHit * 100).toFixed(2) + &#x27;% hit&#x27; + (racialHit ? &#x27; (includes +1% Artisan’s Precision)&#x27; : &#x27;&#x27;) + &#x27;: melee and Judgement land &#x27; + (meleeHitChance * 100).toFixed(2) + &#x27;%; spells land &#x27; + (spellHitChance * 100).toFixed(2) + &#x27;% against a level-60 player. 5% caps both miss tables.&#x27; : &#x27;Expected damage blends in crit. Raw view does not include miss, armor, resist, block, or proc chance.&#x27;;
         damage(&#x27;joc-normal&#x27;, joc, spellCrit, critMult, meleeHitChance, duration);
         damage(&#x27;joc-stun&#x27;, stun, spellCrit, critMult, meleeHitChance, duration);
         damage(&#x27;white&#x27;, white, meleeCrit, critMult, meleeHitChance, duration);
@@ -2368,7 +2377,26 @@ html&gt;body{padding:0}&lt;/style&gt;
         }
         const stunlockSimulation = simulateVengeance(stunlockEvents, stunlockEligible, critMult, 0);
         const stunlockActive = stunlockEligible &amp;&amp; $(&#x27;stunlock-enabled&#x27;).checked;
-        const windowTotal = stunlockActive ? stunlockSimulation.total : vengeanceSimulation.total;
+        const isUndead = race.name === &#x27;Undead&#x27;;
+        $(&#x27;grave-controls&#x27;).hidden = !isUndead;
+        $(&#x27;grave-row&#x27;).hidden = !isUndead;
+        const graveReady = $(&#x27;grave-ready&#x27;).checked;
+        const graveBlocked = $(&#x27;grave-breakable-cc&#x27;).checked;
+        const graveDamage = number(&#x27;grave-max-health&#x27;) * clamp(number(&#x27;grave-drain&#x27;), 0, 5) / 100;
+        // Count only direct attacks/casts: seal, echo and item-proc eligibility is unverified.
+        // This simulator does not timestamp events; estimate the first proc only, not a second after 15s.
+        const graveMeleeRolls = stunlockActive ? 12 : possibleAutos + (selectedJudgement !== &#x27;none&#x27; ? ($(&#x27;swift-judgement&#x27;).checked ? 2 : 1) : 0);
+        const graveSpellRolls = stunlockActive ? 0 : holyShockCasts;
+        const graveChance = isUndead &amp;&amp; graveReady &amp;&amp; !graveBlocked &amp;&amp; duration &gt; 0
+          ? 1 - (1 - 0.20 * meleeHitChance) ** graveMeleeRolls * (1 - 0.20 * spellHitChance) ** graveSpellRolls : 0;
+        const graveExpected = graveChance * graveDamage;
+        if (isUndead) {
+          set(&#x27;grave-damage&#x27;, graveDamage);
+          set(&#x27;grave-exp&#x27;, graveExpected);
+          setDps(&#x27;grave&#x27;, graveExpected, duration);
+        }
+        const graveNote = isUndead ? &#x27; Touch of the Grave: &#x27; + (graveChance * 100).toFixed(1) + &#x27;% chance for the first proc (20% per landed direct attack/cast, 15s cooldown). Drain defaults to the 5% max-health cap; adjust under Level 60 target simulation. No extra rolls for seals, echoes, or items.&#x27; : &#x27;&#x27;;
+        const windowTotal = (stunlockActive ? stunlockSimulation.total : vengeanceSimulation.total) + graveExpected;
         const sealName = windowSeal === &#x27;command&#x27; ? &#x27;Seal of Command&#x27; : windowSeal === &#x27;righteousness&#x27; ? &#x27;Seal of Righteousness&#x27; : windowSeal === &#x27;fury&#x27; ? &#x27;Seal of Fury&#x27; : &#x27;no Seal damage&#x27;;
         const commandNote = windowSeal === &#x27;command&#x27; ? &#x27; Command uses a 7 PPM assumption (&#x27; + (commandProcChance * 100).toFixed(1) + &#x27;% per swing at this speed).&#x27; : &#x27;&#x27;;
         const echoName = echoSeal === &#x27;command&#x27; ? &#x27;Echo of Command&#x27; : echoSeal === &#x27;righteousness&#x27; ? &#x27;Echo of Righteousness&#x27; : &#x27;Echo of Fury&#x27;;
@@ -2380,7 +2408,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         $(&#x27;window-dps&#x27;).textContent = duration &gt; 0 ? damageFmt(windowTotal / duration) : &#x27;—&#x27;;
         $(&#x27;window-total-label&#x27;).textContent = stunlockActive ? (applyingHit ? &#x27;stunlock · PvP hit&#x27; : &#x27;stunlock · raw hit&#x27;) : (applyingHit ? &#x27;expected · PvP hit&#x27; : &#x27;expected · raw hit&#x27;);
         const vengeanceNote = $(&#x27;vengeance&#x27;).checked ? &#x27; Vengeance starts at &#x27; + startingVengeanceStacks + &#x27;/5; expected ending stacks: &#x27; + vengeanceSimulation.expectedStacks.toFixed(1) + &#x27;/5.&#x27; : &#x27;&#x27;;
-        $(&#x27;window-total-note&#x27;).textContent = stunlockActive ? &#x27;Stunlock sequence active: expected ending Vengeance stacks &#x27; + stunlockSimulation.expectedStacks.toFixed(1) + &#x27;/5. Iron Grenade uses the editable assumed average; Command retains the 7 PPM assumption.&#x27; : possibleAutos + &#x27; ready-window white swings + &#x27; + sealName + &#x27; + &#x27; + selectedJudgement.replace(&#x27;joc-&#x27;, &#x27;Judgement of Command · &#x27;) + &#x27;.&#x27; + commandNote + swiftNote + holyShockNote + unsealedNote + vengeanceNote;
+        $(&#x27;window-total-note&#x27;).textContent = (stunlockActive ? &#x27;Stunlock sequence active: expected ending Vengeance stacks &#x27; + stunlockSimulation.expectedStacks.toFixed(1) + &#x27;/5. Iron Grenade uses the editable assumed average; Command retains the 7 PPM assumption.&#x27; : possibleAutos + &#x27; ready-window white swings + &#x27; + sealName + &#x27; + &#x27; + selectedJudgement.replace(&#x27;joc-&#x27;, &#x27;Judgement of Command · &#x27;) + &#x27;.&#x27; + commandNote + swiftNote + holyShockNote + unsealedNote + vengeanceNote) + graveNote;
         const targetHealth = number(&#x27;target-health&#x27;);
         const targetDps = duration &gt; 0 ? windowTotal / duration : 0;
         $(&#x27;target-ttk&#x27;).textContent = targetDps &gt; 0 ? String(Math.round(targetHealth / targetDps)) + &#x27; sec&#x27; : &#x27;—&#x27;;
@@ -2390,7 +2418,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         $(&#x27;possible-autos&#x27;).textContent = String(possibleAutos);
         $(&#x27;expected-crits&#x27;).textContent = fmt(expectedCrits);
         $(&#x27;at-least-one-crit&#x27;).textContent = (atLeastOneCrit * 100).toFixed(1) + &#x27;%&#x27;;
-        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, vengeanceStartStacks: startingVengeanceStacks, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, champion: $(&#x27;champion&#x27;).checked, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, stunlockEnabled: $(&#x27;stunlock-enabled&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, holyShockCasts, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
+        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, vengeanceStartStacks: startingVengeanceStacks, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, champion: $(&#x27;champion&#x27;).checked, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, stunlockEnabled: $(&#x27;stunlock-enabled&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, holyShockCasts, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, graveMaxHealth: number(&#x27;grave-max-health&#x27;), graveDrain: number(&#x27;grave-drain&#x27;), graveReady, graveBlocked, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
       }
       const directStatIds = new Set([&#x27;strength&#x27;, &#x27;attack-power&#x27;, &#x27;spellpower&#x27;, &#x27;intellect&#x27;]);
       ids.forEach((id) =&gt; {
@@ -2426,6 +2454,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (typeof state.targetArmorType === &#x27;string&#x27; &amp;&amp; [&#x27;cloth&#x27;, &#x27;leather&#x27;, &#x27;mail&#x27;, &#x27;plate&#x27;, &#x27;custom&#x27;].includes(state.targetArmorType)) $(&#x27;target-armor-type&#x27;).value = state.targetArmorType;
         if (Number.isFinite(state.targetArmor)) $(&#x27;target-armor&#x27;).value = state.targetArmor;
         if (Number.isFinite(state.targetHealth)) $(&#x27;target-health&#x27;).value = state.targetHealth;
+        if (Number.isFinite(state.graveMaxHealth)) $(&#x27;grave-max-health&#x27;).value = state.graveMaxHealth;
+        if (Number.isFinite(state.graveDrain)) $(&#x27;grave-drain&#x27;).value = state.graveDrain;
+        if (typeof state.graveReady === &#x27;boolean&#x27;) $(&#x27;grave-ready&#x27;).checked = state.graveReady;
+        if (typeof state.graveBlocked === &#x27;boolean&#x27;) $(&#x27;grave-breakable-cc&#x27;).checked = state.graveBlocked;
         if (typeof state.echoSeal === &#x27;string&#x27; &amp;&amp; [&#x27;command&#x27;, &#x27;righteousness&#x27;, &#x27;fury&#x27;].includes(state.echoSeal)) $(&#x27;echo-seal&#x27;).value = state.echoSeal;
         if (typeof state.echoTrigger === &#x27;string&#x27; &amp;&amp; [&#x27;command&#x27;, &#x27;righteousness&#x27;, &#x27;fury&#x27;].includes(state.echoTrigger)) $(&#x27;echo-trigger&#x27;).value = state.echoTrigger;
         if (Number.isFinite(state.echoStacks)) $(&#x27;echo-stacks&#x27;).value = state.echoStacks;
