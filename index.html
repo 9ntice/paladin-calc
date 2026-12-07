@@ -1941,7 +1941,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Final Strength &lt;span class=&quot;text-muted&quot;&gt;updates AP from this baseline&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;strength&quot; type=&quot;number&quot; min=&quot;105&quot; max=&quot;4000&quot; step=&quot;1&quot; value=&quot;242&quot;&gt;&lt;/label&gt;
       &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Final Intellect &lt;span class=&quot;text-muted&quot;&gt;feeds spell crit; Champion updates SP&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;intellect&quot; type=&quot;number&quot; min=&quot;70&quot; max=&quot;4000&quot; step=&quot;1&quot; value=&quot;191&quot;&gt;&lt;/label&gt;
       &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Final Attack Power&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;attack-power&quot; type=&quot;number&quot; min=&quot;210&quot; max=&quot;4000&quot; step=&quot;1&quot; value=&quot;644&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;Direct AP sets a new baseline.&lt;/span&gt;&lt;/label&gt;
-      &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Final Holy Spellpower&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;spellpower&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;4000&quot; step=&quot;1&quot; value=&quot;457&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;Direct SP sets a new baseline; Champion adds or removes its INT conversion.&lt;/span&gt;&lt;/label&gt;
+      &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Final Holy Spellpower&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;spellpower&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;4000&quot; step=&quot;any&quot; value=&quot;457&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;Enter your current sheet value as shown, including Champion if active. Later rank or Intellect changes apply only the difference.&lt;/span&gt;&lt;/label&gt;
       &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Melee Crit Chance &lt;span class=&quot;text-muted&quot;&gt;%&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;melee-crit&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.01&quot; value=&quot;21.80&quot;&gt;&lt;span class=&quot;text-small text-muted&quot; id=&quot;melee-crit-note&quot;&gt;Direct crit sets a baseline; talents and weapon bonuses shift it.&lt;/span&gt;&lt;/label&gt;
       &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Spell Crit Chance &lt;span class=&quot;text-muted&quot;&gt;%&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;spell-crit&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;0.01&quot; value=&quot;24.69&quot;&gt;&lt;span class=&quot;text-small text-muted&quot; id=&quot;spell-crit-note&quot;&gt;Direct crit sets a baseline; Intellect, talents, and weapon bonuses shift it.&lt;/span&gt;&lt;/label&gt;
       &lt;details id=&quot;combat-filters&quot;&gt;
@@ -1975,7 +1975,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;improved-seals&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Improved Seals 5/5&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;vengeance&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;5-stack Vengeance&lt;/span&gt;&lt;/label&gt;
             &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Starting Vengeance stacks &lt;span class=&quot;text-muted&quot;&gt;0–5&lt;/span&gt;&lt;/span&gt;&lt;input class=&quot;form-control&quot; id=&quot;vengeance-start-stacks&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/label&gt;
-            &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;champion&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Champion of the Light 3/3&lt;/span&gt;&lt;/label&gt;
+            &lt;label&gt;&lt;span class=&quot;form-label&quot;&gt;Champion of the Light&lt;/span&gt;&lt;select id=&quot;champion&quot; class=&quot;form-select&quot;&gt;&lt;option value=&quot;0&quot;&gt;0/5 · Off&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;1/5 · 12% of Intellect&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;2/5 · 24% of Intellect&lt;/option&gt;&lt;option value=&quot;3&quot;&gt;3/5 · 36% of Intellect&lt;/option&gt;&lt;option value=&quot;4&quot;&gt;4/5 · 48% of Intellect&lt;/option&gt;&lt;option value=&quot;5&quot;&gt;5/5 · 60% of Intellect&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;divine-strength&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Divine Strength 5/5 &lt;span class=&quot;text-muted&quot;&gt;+10% Strength&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;divine-intellect&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Divine Intellect 5/5 &lt;span class=&quot;text-muted&quot;&gt;+10% Intellect&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
             &lt;label class=&quot;form-check form-switch&quot;&gt;&lt;input id=&quot;judgement-crusader&quot; class=&quot;form-check-input&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Affected by Judgement of the Crusader &lt;span class=&quot;text-muted&quot;&gt;+161 Holy damage&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
@@ -2083,7 +2083,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;span class=&quot;text-small text-muted&quot; id=&quot;weapon-preset-note&quot;&gt;Presets fill weapon values plus any recorded Strength, AP, SP, or crit. Sul&#x27;thraze has no stat bonus in this version.&lt;/span&gt;
     &lt;details&gt;
       &lt;summary&gt;Model verification &amp;amp; assumptions&lt;/summary&gt;
-      &lt;span class=&quot;text-small text-muted&quot;&gt;Verified Forever values used here: Rank-6 Judgement of the Crusader supplies +161 Holy damage; Rank-4 Holy Shock deals 334–362 Holy damage with a reported 42.9% spell-power coefficient; Rank-8 Holy Strike uses 50% weapon damage plus 81–105 Holy damage; and Unsealed Wrath stores up to three Seal copies for 15 seconds. The stunlock sequence is an explicit expected-value model: it assumes seven white swings, six Righteousness hits, three Echoes, one Command proc roll, three CC Judgements, two Holy Strikes, and one editable Iron Grenade average. Review-needed defaults: Judgement base/SP coefficient, CC multiplier, Righteousness and Command coefficients, Consecration coefficient, critical multiplier, Champion conversion, grenade value, and Seal of Command’s 7 PPM window assumption. Weapon proc values are entered from the tooltip; proc chance and resistance are not modeled.&lt;/span&gt;
+      &lt;span class=&quot;text-small text-muted&quot;&gt;Verified Forever values used here: Rank-6 Judgement of the Crusader supplies +161 Holy damage; Rank-4 Holy Shock deals 334–362 Holy damage with a reported 42.9% spell-power coefficient; Rank-8 Holy Strike uses 50% weapon damage plus 81–105 Holy damage; and Unsealed Wrath stores up to three Seal copies for 15 seconds. The stunlock sequence is an explicit expected-value model: it assumes seven white swings, six Righteousness hits, three Echoes, one Command proc roll, three CC Judgements, two Holy Strikes, and one editable Iron Grenade average. Review-needed defaults: Judgement base/SP coefficient, CC multiplier, Righteousness and Command coefficients, Consecration coefficient, critical multiplier, grenade value, and Seal of Command’s 7 PPM window assumption. Weapon proc values are entered from the tooltip; proc chance and resistance are not modeled.&lt;/span&gt;
     &lt;/details&gt;
   &lt;/section&gt;
   &lt;/div&gt;
@@ -2100,7 +2100,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         dwarf: { name: &#x27;Dwarf&#x27;, strength: 107, agility: 61, attackPower: 214, spellpower: 20.7, intellect: 69, crit: 0, hit: 0.01, note: &#x27;107 STR · 61 AGI · 69 INT · Artisan’s Precision: +1% hit with spells and attacks&#x27; },
         undead: { name: &#x27;Undead&#x27;, strength: 104, agility: 63, attackPower: 208, spellpower: 20.4, intellect: 68, crit: 0, note: &#x27;104 STR · 63 AGI · 68 INT · Touch of the Grave: expected first proc in the damage window&#x27; }
       };
-      const championRatio = 0.30;
+      const championPerRank = 0.12;
+      const normalizeChampionRank = (rank) =&gt; Math.min(5, Math.max(0, Math.round(Number(rank) || 0)));
       const weaponPresets = {
         custom: { name: &#x27;Custom / blank weapon&#x27;, min: null, max: null, speed: null, procMin: null, procMax: null, procDelay: null, strength: 0, ap: 0, sp: 0, crit: 0, note: &#x27;Set the weapon range and speed from its tooltip. Add proc values only if that weapon has them.&#x27; },
         sulthraze: { name: &quot;Sul&#x27;thraze the Lasher&quot;, min: 108, max: 163, speed: 2.60, procMin: 95, procMax: 223, procDelay: 159, strength: 0, ap: 0, sp: 0, crit: 0, note: &quot;Sul&#x27;thraze fills its 108–163 damage, 2.60 speed, and configured Shadow proc values.&quot; },
@@ -2110,7 +2111,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       let statBaseline = null;
       let critBaseline = { melee: 21.80, spell: 24.69, autoMelee: null, autoSpell: null };
       function setStatBaseline() {
-        statBaseline = { strength: number(&#x27;strength&#x27;), intellect: number(&#x27;intellect&#x27;), ap: number(&#x27;attack-power&#x27;), sp: number(&#x27;spellpower&#x27;) };
+        statBaseline = { strength: number(&#x27;strength&#x27;), intellect: number(&#x27;intellect&#x27;), ap: number(&#x27;attack-power&#x27;), sp: number(&#x27;spellpower&#x27;), championRank: normalizeChampionRank($(&#x27;champion&#x27;).value) };
       }
       const number = (id) =&gt; Math.max(0, Number($(id).value) || 0);
       const fmt = (n) =&gt; String(Math.round(n));
@@ -2163,6 +2164,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       }
       function update(persist = true, changedId = null) {
         const race = races[$(&#x27;race&#x27;).value] || races.human;
+        const championRank = normalizeChampionRank($(&#x27;champion&#x27;).value);
+        const championRatio = championRank * championPerRank;
         const changed = changedId || (document.activeElement &amp;&amp; document.activeElement.id);
         $(&#x27;unsealed-controls&#x27;).hidden = !$(&#x27;unsealed-wrath&#x27;).checked;
         if (changed === &#x27;target-armor-type&#x27; &amp;&amp; targetArmorPresets[$(&#x27;target-armor-type&#x27;).value] !== undefined) $(&#x27;target-armor&#x27;).value = targetArmorPresets[$(&#x27;target-armor-type&#x27;).value];
@@ -2188,16 +2191,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         } else if (changed === &#x27;attack-power&#x27;) {
           statBaseline.strength = number(&#x27;strength&#x27;);
           statBaseline.ap = number(&#x27;attack-power&#x27;);
-        } else if (changed === &#x27;intellect&#x27;) {
-          const nextIntellect = number(&#x27;intellect&#x27;);
-          const championDelta = $(&#x27;champion&#x27;).checked ? (nextIntellect - statBaseline.intellect) * championRatio : 0;
-          $(&#x27;spellpower&#x27;).value = clamp(statBaseline.sp + championDelta, race.spellpower, 4000);
+        } else if (changed === &#x27;intellect&#x27; || changed === &#x27;champion&#x27; || changed === &#x27;race&#x27;) {
+          const nextIntellect = syncStat(&#x27;intellect&#x27;, race.intellect);
+          const championDelta = (nextIntellect * championRank - statBaseline.intellect * statBaseline.championRank) * championPerRank;
+          $(&#x27;spellpower&#x27;).value = clamp(Math.round((statBaseline.sp + championDelta) * 100) / 100, 0, 4000);
           statBaseline.intellect = nextIntellect;
-          statBaseline.sp = number(&#x27;spellpower&#x27;);
-        } else if (changed === &#x27;champion&#x27;) {
-          const championDelta = number(&#x27;intellect&#x27;) * championRatio * ($(&#x27;champion&#x27;).checked ? 1 : -1);
-          $(&#x27;spellpower&#x27;).value = clamp(statBaseline.sp + championDelta, 0, 4000);
-          statBaseline.intellect = number(&#x27;intellect&#x27;);
+          statBaseline.championRank = championRank;
           statBaseline.sp = number(&#x27;spellpower&#x27;);
         } else if (changed === &#x27;spellpower&#x27;) {
           statBaseline.intellect = number(&#x27;intellect&#x27;);
@@ -2217,7 +2216,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         const effectiveAgi = race.agility * (kings ? 1.10 : 1);
         const derivedStrengthAP = (effectiveStr - str) * 2;
         const mightAP = might ? 133 : 0;
-        const championSP = $(&#x27;champion&#x27;).checked ? (effectiveInt - totalInt) * championRatio : 0;
+        const championSP = (effectiveInt - totalInt) * championRatio;
         const ap = sheetAP + derivedStrengthAP + mightAP;
         const sp = sheetSP + championSP;
         const duration = number(&#x27;duration&#x27;);
@@ -2418,7 +2417,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         $(&#x27;possible-autos&#x27;).textContent = String(possibleAutos);
         $(&#x27;expected-crits&#x27;).textContent = fmt(expectedCrits);
         $(&#x27;at-least-one-crit&#x27;).textContent = (atLeastOneCrit * 100).toFixed(1) + &#x27;%&#x27;;
-        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, vengeanceStartStacks: startingVengeanceStacks, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, champion: $(&#x27;champion&#x27;).checked, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, stunlockEnabled: $(&#x27;stunlock-enabled&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, holyShockCasts, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, graveMaxHealth: number(&#x27;grave-max-health&#x27;), graveDrain: number(&#x27;grave-drain&#x27;), graveReady, graveBlocked, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
+        if (persist &amp;&amp; window.openai &amp;&amp; window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { race: $(&#x27;race&#x27;).value, finalStrength: str, finalAttackPower: sheetAP, finalSpellpower: sheetSP, finalIntellect: totalInt, meleeCrit: critBaseline.melee, spellCrit: critBaseline.spell, duration, vengeance: $(&#x27;vengeance&#x27;).checked, vengeanceStartStacks: startingVengeanceStacks, conviction: $(&#x27;conviction&#x27;).checked, twoHandSpec: $(&#x27;two-hand-spec&#x27;).checked, championRank, divineStrength, divineIntellect, judgementCrusader: $(&#x27;judgement-crusader&#x27;).checked, swiftJudgement: $(&#x27;swift-judgement&#x27;).checked, unsealedWrath: $(&#x27;unsealed-wrath&#x27;).checked, stunlockEnabled: $(&#x27;stunlock-enabled&#x27;).checked, windowSeal: $(&#x27;window-seal&#x27;).value, windowJudgement: $(&#x27;window-judgement&#x27;).value, holyShockCasts, targetArmorType: $(&#x27;target-armor-type&#x27;).value, targetArmor, targetHealth, graveMaxHealth: number(&#x27;grave-max-health&#x27;), graveDrain: number(&#x27;grave-drain&#x27;), graveReady, graveBlocked, echoSeal, echoTrigger, echoStacks, echoLaunches, improvedSeals: $(&#x27;improved-seals&#x27;).checked, classBlessing: blessing, applyHit: applyingHit, hitChance: number(&#x27;hit-chance&#x27;) }, privateContent: null }).catch(() =&gt; {});
       }
       const directStatIds = new Set([&#x27;strength&#x27;, &#x27;attack-power&#x27;, &#x27;spellpower&#x27;, &#x27;intellect&#x27;]);
       ids.forEach((id) =&gt; {
@@ -2441,7 +2440,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (Number.isFinite(state.vengeanceStartStacks)) $(&#x27;vengeance-start-stacks&#x27;).value = state.vengeanceStartStacks;
         if (typeof state.conviction === &#x27;boolean&#x27;) $(&#x27;conviction&#x27;).checked = state.conviction;
         if (typeof state.twoHandSpec === &#x27;boolean&#x27;) $(&#x27;two-hand-spec&#x27;).checked = state.twoHandSpec;
-        if (typeof state.champion === &#x27;boolean&#x27;) $(&#x27;champion&#x27;).checked = state.champion;
+        if (Number.isFinite(state.championRank)) $(&#x27;champion&#x27;).value = String(normalizeChampionRank(state.championRank));
+        else if (typeof state.champion === &#x27;boolean&#x27;) $(&#x27;champion&#x27;).value = state.champion ? &#x27;5&#x27; : &#x27;0&#x27;;
         if (typeof state.divineStrength === &#x27;boolean&#x27;) $(&#x27;divine-strength&#x27;).checked = state.divineStrength;
         if (typeof state.divineIntellect === &#x27;boolean&#x27;) $(&#x27;divine-intellect&#x27;).checked = state.divineIntellect;
         if (typeof state.judgementCrusader === &#x27;boolean&#x27;) $(&#x27;judgement-crusader&#x27;).checked = state.judgementCrusader;
@@ -2466,6 +2466,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (typeof state.classBlessing === &#x27;string&#x27; &amp;&amp; [&#x27;none&#x27;, &#x27;kings&#x27;, &#x27;might&#x27;].includes(state.classBlessing)) $(&#x27;class-blessing&#x27;).value = state.classBlessing;
         if (typeof state.applyHit === &#x27;boolean&#x27;) $(&#x27;apply-hit&#x27;).checked = state.applyHit;
         if (Number.isFinite(state.hitChance)) $(&#x27;hit-chance&#x27;).value = state.hitChance;
+        setStatBaseline(); // Stored sheet SP already includes its baseline; never add Champion again on restore.
         update(false);
       });
       update(false);
